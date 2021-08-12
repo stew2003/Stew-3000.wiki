@@ -33,20 +33,13 @@ void main() {
   print(1 + 2);
 }
 ```
-might be compiled to
-```asm
-  mvi 2, a
-  addi 1, a
-  out a
-  hlt
+would be effectively converted into
+```c
+void main() {
+  print(3);
+}
 ```
-
-With constant folding applied, the arithmetic happens at compile time, and the constant `3` is baked into the generated assembly:
-```asm
-  mvi 3, a
-  out a
-  hlt
-```
+before the compiler generates any code for it, so there is no longer any need to do the addition at runtime.
 
 ### Peephole optimizations
 
