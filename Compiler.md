@@ -41,8 +41,31 @@ void main() {
 ```
 before the compiler generates any code for it, so there is no longer any need to do the addition at runtime.
 
+### Dead/unused code elimination
+
+The compiler checks for code that is unreachable and removes it from the program before generating code (so as not to waste space with code that will never run). For example:
+```c
+void main() {
+  exit(0);
+  print(100); // this is unreachable
+}
+```
+
+The `exit()` built-in halts the program always, so there is no way for execution to reach the `print` statement on the next line. Thus, the compiler gives the following warning:
+```
+Warning: dead code
+ --> dead-code.3000.c:4
+  3 |   exit(0);
+  4 |   print(100);
+  5 | }
+  = help: this code is unreachable, consider removing it
+```
+and leaves out code for the `print` statement.
+
 ### Peephole optimizations
 
 After the compiler has generated assembly code, several "peephole" optimizations are applied to eliminate useless instructions (such as adding or subtracting 0) or to simplify certain patterns that might have been produced by the compiler.
 
 Also, the peephole optimization stage replaces any instructions that have equivalents that take up less space. For instance, the instruction `addi 1, b` takes up two bytes and can be replaced with `inr b` which takes up only 1 byte.
+
+The Stew 3000 features a special "zero" register, which always holds the value 0 and cannot be overwritten (in reality it is not an actual register but can be used as though it were). Many instructions which use 0 as an immediate can be made smaller by instead referencing the zero register. For instance, `cmpi a, 0` takes up two bytes (the opcode and the immediate 0), where `cmp a, z` only takes up one (the opcode).
