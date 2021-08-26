@@ -10,9 +10,9 @@ add_4:
   addi 4, a
   ret
 ```
-assembles to the following bytes:
+assembles to the following bytes (in hexadecimal):
 ```
-49 0a 77 05 7e 0c 04 78
+7f 0a bc 05 c7 0c 04 bd
 ```
 
 ## Validation
@@ -34,12 +34,12 @@ To help visualize which instructions are converted into which bytes, the assembl
 Using the above example:
 ```
            | entry:
-00:  49 0a | 	mvi 10, a
-02:  77 05 | 	call add_4
-04:     7e | 	hlt
+00:  7f 0a | 	mvi 10, a
+02:  bc 05 | 	call add_4
+04:     c7 | 	hlt
            | add_4:
 05:  0c 04 | 	addi 4, a
-07:     78 | 	ret
+07:     bd | 	ret
 ```
 
-The leftmost column of bytes indicate where in the resulting binary each line occurs. From this we can see that the `call add_4` instruction took up two bytes (`77` and `05`) while the `hlt` instruction only took up one (`7e`). 
+The leftmost column of bytes indicate where in the resulting binary each line occurs. From this we can see that the `call add_4` instruction took up two bytes (`bc` and `05`) while the `hlt` instruction only took up one (`c7`). 
