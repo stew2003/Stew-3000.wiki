@@ -4,6 +4,7 @@ The emulator provides a software implementation of the hardware, to a degree of 
 - the flags
 - the stack
 - the decimal display
+- the LCD display
 
 The emulator also internally keeps track of an emulated program counter register and a flag indicating whether or not the machine has halted via `hlt` yet.
 
