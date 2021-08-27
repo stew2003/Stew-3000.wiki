@@ -150,6 +150,9 @@ To get our program binary into the instruction memory of the 3000, we use the pr
 $ python3 RAM_loader/RAM_loader.py fib.3000.b
 ```
 
+This sends each byte of the indicated binary file to the Arduino (which should be connected to the external computer via USB). The Arduino
+in turn writes each byte to the instruction memory of the 3000, where it can be accessed while the program is running.
+
 Click the below image to see a video of the `fib` program being loaded onto the 3000.
 
 [![Loading onto the 3000](https://img.youtube.com/vi/DAeJ77M1ZlQ/0.jpg)](https://www.youtube.com/watch?v=DAeJ77M1ZlQ)
