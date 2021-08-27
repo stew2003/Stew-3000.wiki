@@ -20,6 +20,7 @@ In addition to being able to run assembly programs, the emulator has a built-in 
                print regs	print all register contents
               print flags	print all flag info
                 print dec	print decimal display history
+                print lcd	print LCD display history
               print stack	print full stack
             print machine	print full machine state
                 print ins	print instruction about to be executed
