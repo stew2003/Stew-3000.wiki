@@ -4,7 +4,9 @@ This wiki houses most of the documentation for the Stew-3000, an 8-bit breadboar
 
 ## Guide
 
-If you're looking for:
+Check out the various pages on the side menu to browse at your leisure.
+
+Or, if you're looking for:
 
 - how the physical computer is designed ([[Architecture]])
 - an in-depth example of how programs get to run on the 3000 ([[From C to Electricity|From-C-to-Electricity]])
