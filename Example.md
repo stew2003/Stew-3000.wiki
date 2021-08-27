@@ -150,9 +150,7 @@ To get our program binary into the instruction memory of the 3000, we use the pr
 $ python3 RAM_loader/RAM_loader.py fib.3000.b
 ```
 
-[[/images/thumbnail.png|Loading onto the 3000]]
-
-[![Loading onto the 3000](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](https://drive.google.com/file/d/1KrrodZ_ZRGMh7SuTmHVfbAtWgSgGCqqp/view?usp=sharing)
+[[[/images/thumbnail.png|Loading onto the 3000]]](https://drive.google.com/file/d/1KrrodZ_ZRGMh7SuTmHVfbAtWgSgGCqqp/view?usp=sharing)
 
 
 TODO: loader video here
