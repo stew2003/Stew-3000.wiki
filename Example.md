@@ -150,11 +150,14 @@ To get our program binary into the instruction memory of the 3000, we use the pr
 $ python3 RAM_loader/RAM_loader.py fib.3000.b
 ```
 
-[[[/images/thumbnail.png|Loading onto the 3000]]](https://drive.google.com/file/d/1KrrodZ_ZRGMh7SuTmHVfbAtWgSgGCqqp/view?usp=sharing)
+Click the below image to see a video of the `fib` program being loaded onto the 3000.
 
-
-TODO: loader video here
+[![Loading onto the 3000](https://img.youtube.com/vi/DAeJ77M1ZlQ/0.jpg)](https://www.youtube.com/watch?v=DAeJ77M1ZlQ)
 
 ## Running
 
-TODO: running video here
+To get the program to finally run, we need to stop the clock, put the computer into run mode, reset everything, and then start the clock again.
+
+Click the below image to see a video of the `fib` program running on the 3000!
+
+[![Running on the 3000](https://img.youtube.com/vi/I-e8zx1o9zE/0.jpg)](https://www.youtube.com/watch?v=I-e8zx1o9zE)
