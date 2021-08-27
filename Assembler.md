@@ -15,6 +15,10 @@ assembles to the following bytes (in hexadecimal):
 7f 0a bc 05 c7 0c 04 bd
 ```
 
+## Examples
+
+For examples of assembly programs which are written for the 3000, check out the [`programs/asm/`](https://github.com/stew2003/Stew-3000/tree/main/programs/asm) directory.
+
 ## Validation
 
 One of the jobs of the assembler is to check the instructions it is given to ensure they are valid instructions that it can generate bytes for. For instance, the instruction `sub a, a` always just sets the A register's value to 0 (equivalent to `mvi 0, a`), so we don't support it (we have a limited amount of instructions we can support, after all).
