@@ -4,13 +4,19 @@
 
 These general-purpose registers are used to temporarily store and transfer data during a program's runtime. Each register can either read data from the bus and store it or output its data onto the bus for other parts of the computer to use.
 
+## Zero Register
+
+In addition to the above registers, there is a special register, dubbed the "zero register". Its value is always 0 and it cannot be written to, as it is not implemented as an actual register.
+
+The zero register serves mainly the purpose of reducing program size. See [this section](https://github.com/stew2003/Stew-3000/wiki/Compiler#peephole-optimizations) on compiler optimizations for more info.
+
 ## Clock Module
 
 The clock module produces a pulsing signal that keeps all the other modules on the computer in sync with one another. Actions are performed in the computer whenever the clock pulses high. The clock can run automatically at various speeds (as determined by a potentiometer) or can be pulsed manually with a button.
 
 ## Program Loader
 
-The program loader is an Arduino Uno that is programmed to take an assembled program from a laptop or PC and load it byte by byte into the Stew-3000s RAM. The Arduino does not aid in running the program in any way, it simply loads it onto the 3000.
+The program loader is an Arduino Uno that is programmed to take an assembled program from a laptop or PC and load it byte by byte into the Stew-3000's RAM. The Arduino does not aid in running the program in any way, it simply loads it onto the 3000.
 
 ## Program Counter
 
@@ -30,11 +36,11 @@ When clicked, this button resets all registers to contain all 0s.
 
 ## Instruction Register
 
-This register contains the opcode for which instruction is being run at the time.
+This register contains the opcode for which instruction is being currently run.
 
 ## Step Counter
 
-This counter represents what step of the instruction the 3000 is currently running.
+This counter represents what step of the instruction the 3000 is currently running. Each instruction is implemented by microcode that takes several steps to actually perform the functionality of the instruction (how many depends on the complexity of the instruction). See [the microcode](https://github.com/stew2003/Stew-3000/blob/main/microcode/microcode/microcode.ino) for more info.
 
 ## Control Logic EEPROMs
 
@@ -46,15 +52,17 @@ This EEPROM takes in the instruction opcode held in the instruction register alo
 
 ## Control Signals
 
-These signals (activated by the Control Logic EEPROMs) control go to all the different modules and let them know how to behave on the next clock pulse. For example, the A register has two control signals specific to it: one to tell it that it should output its value onto the bus, and one that says it should read the value from the bus.
+These signals (activated by the Control Logic EEPROMs) go to all the different modules and let them know how to behave on the next clock pulse. For example, the A register has two control signals specific to it: one to tell it that it should output its value onto the bus, and one that says it should read the value from the bus.
+
+All instructions in the 3000's instruction set are implemented in microcode, which is basically a sequence of which control signals should be active at each step of the instruction's execution.
 
 ## LCD Display
 
-This 1602A LCD Display is used to display ascii characters.
+This 1602A LCD Display is used to display ASCII characters.
 
 ## Decimal Display
 
-This display can display a single base-ten number. It has two modes and can either display the number as unsigned (0-255) or signed (-128-127)
+This display can display a single base-ten number. It has two modes and can either display the number as unsigned (0 through 255) or signed (-128 through 127).
 
 ## Temp Register
 
@@ -62,9 +70,8 @@ This register is used to temporarily store data. This register cannot be accesse
 
 ## Arithmetic and Logic Unit (ALU)
 
-The ALU is the brains of the computer. It takes in the data on the bus and the data in the temp register and can perform one of many operations on the two bytes, ultimately storing the result in the sum register (E). These operations include, adding the two bytes, subtracting the bytes, and many of the bitwise operations. After each computation the flags register is updated.
+The ALU is the brains of the computer. It takes in the data on the bus and the data in the temp register and can perform one of many operations on the two bytes, ultimately storing the result in the sum register (E). These operations include, adding the two bytes, subtracting the bytes, and several bitwise operations. After each computation the flags register is updated.
 
 ## Flags Register
 
 The flags register stores 4 bits of important information about the previous ALU operation. These include a Zero Flag that indicates whether the last result was 0, a Sign Flag that indicates whether the last result was negative, an Overflow Flag that indicates if there was a signed overflow, and a Carry Flag that indicates whether there was an unsigned overflow. Combined, these flags are used to determine when conditional jumps should be taken.
-
