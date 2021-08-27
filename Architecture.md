@@ -1,1 +1,1 @@
-TODO(stewart): architecture docs
+[[/images/full_diagram.jpg|A full diagram of all the parts of the 3000]]
