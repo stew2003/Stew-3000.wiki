@@ -1,1 +1,1 @@
-[[/images/full_diagram.jpg|A full diagram of all the parts of the 3000]]
+[[/images/full_diagram.jpeg|A full diagram of all the parts of the 3000]]
