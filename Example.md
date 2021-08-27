@@ -54,44 +54,44 @@ Success! `./fib.3000.c` ==> `./fib.3000.s` (26 instructions)
 The compiler produces a file, `fib.3000.s`, which contains the generated code: (comments added for clarity)
 ```asm
 user_program_start:
-	sts z, 1    ; n = 0
-	sts z, 2    ; prev = 0
-	stsi 1, 3   ; cur = 1
+  sts z, 1    ; n = 0
+  sts z, 2    ; prev = 0
+  stsi 1, 3   ; cur = 1
 start_while_0:
-    ; get prev and cur into the a and b registers for comparison
-	lds 3, a
-	sts a, 4
-	lds 2, a
-	lds 4, b
+  ; get prev and cur into the a and b registers for comparison
+  lds 3, a
+  sts a, 4
+  lds 2, a
+  lds 4, b
 
-    ; compare prev and curr, break out of loop if prev > curr
-	cmp a, b
-	ja condition_failed_1
+  ; compare prev and curr, break out of loop if prev > curr
+  cmp a, b
+  ja condition_failed_1
 
-    ; print(cur)
-	lds 3, a
-	out a
+  ; print(cur)
+  lds 3, a
+  out a
 
-    ; tmp = prev
-	lds 2, a
-	sts a, 4
+  ; tmp = prev
+  lds 2, a
+  sts a, 4
 
-    ; prev = cur
-	lds 3, a
-	sts a, 2
+  ; prev = cur
+  lds 3, a
+  sts a, 2
 
-    ; cur = tmp + cur
-	lds 3, a
-	sts a, 5
-	lds 4, a
-	lds 5, b
-	add b, a
-	sts a, 3
+  ; cur = tmp + cur
+  lds 3, a
+  sts a, 5
+  lds 4, a
+  lds 5, b
+  add b, a
+  sts a, 3
 
-	jmp start_while_0 ; go to top of loop
+  jmp start_while_0 ; go to top of loop
 
 condition_failed_1:
-	hlt     ; when prev > cur, halt the program
+  hlt   ; when prev > cur, halt the program
 ```
 
 ## Binary
