@@ -41,7 +41,7 @@ void main() {
 ```
 before the compiler generates any code for it, so there is no longer any need to do the addition at runtime.
 
-### Dead/unused code elimination
+### Dead code elimination
 
 The compiler checks for code that is unreachable and removes it from the program before generating code (so as not to waste space with code that will never run). For example:
 ```c
@@ -61,6 +61,23 @@ Warning: dead code
   = help: this code is unreachable, consider removing it
 ```
 and leaves out code for the `print` statement.
+
+### Unused code elimination
+
+Variables which are not used by the program are eliminated and thus do not take up any stack space at runtime. This applies also to variables which are used only by statements which are ultimately eliminated.
+
+Similarly, functions which are not called anywhere in the program are left out from the generated code.
+
+### No-effect statement elimination
+
+Statements which have no "effect" on the program (an effect being something that produces output on one of the displays, halts the program, or causes an infinite loop) are eliminated by the compiler. For instance, in the following program:
+```c
+void main() {
+  int x = 1;
+  2 + 2;      // This addition gets eliminated
+  print(x);
+}
+```
 
 ### Peephole optimizations
 
